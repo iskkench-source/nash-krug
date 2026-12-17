@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наш фотоархив</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>📸 Наш фотоархив</h1>
+    <p>Фотографии и цитаты одноклассников</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Загрузить фото</h2>
+      <form action="/photos/upload" method="post" enctype="multipart/form-data" class="form-grid">
+        <input type="file" name="file" accept="image/*" required>
+        <input type="text" name="caption" placeholder="Подпись (необязательно)">
+        <input type="text" name="author" placeholder="Кто загрузил / на фото">
+        <button type="submit">▶ Загрузить</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Добавить цитату</h2>
+      <form action="/quotes/add" method="post" class="form-grid">
+        <input type="text" name="text" placeholder="«Цитата…»" required>
+        <input type="text" name="author" placeholder="Автор (необязательно)">
+        <button type="submit">＋ Добавить</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Фотографии <span class="count">{{ photos|length }}</span></h2>
+      <div class="photo-grid">
+        {% for photo in photos %}
+        <figure class="photo-card">
+          <a href="/static/uploads/{{ photo.filename }}" target="_blank">
+            <img loading="lazy" src="/static/uploads/{{ photo.filename }}" alt="{{ photo.caption }}">
+          </a>
+          <figcaption>
+            {% if photo.caption %}<strong>{{ photo.caption }}</strong>{% endif %}
+            {% if photo.author %}<em>{{ photo.author }}</em>{% endif %}
+            <small>{{ photo.created_at }}</small>
+            <form action="/photos/{{ photo.id }}/delete" method="post" onsubmit="return confirm('Удалить фото?')">
+              <button type="submit" class="danger">Удалить</button>
+            </form>
+          </figcaption>
+        </figure>
+        {% else %}
+        <p class="empty">Пока нет фотографий — загрузи первую!</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section>
+      <h2>Цитаты <span class="count">{{ quotes|length }}</span></h2>
+      <div class="quote-list">
+        {% for quote in quotes %}
+        <blockquote class="quote-card">
+          <p>«{{ quote.text }}»</p>
+          <footer>
+            {% if quote.author %}<cite>— {{ quote.author }}</cite>{% endif %}
+            <small>{{ quote.created_at }}</small>
+            <form action="/quotes/{{ quote.id }}/delete" method="post" onsubmit="return confirm('Удалить цитату?')">
+              <button type="submit" class="danger">Удалить</button>
+            </form>
+          </footer>
+        </blockquote>
+        {% else %}
+        <p class="empty">Пока нет цитат — добавь первую!</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="/admin">Админка БД</a>
+  </footer>
+</body>
+</html>

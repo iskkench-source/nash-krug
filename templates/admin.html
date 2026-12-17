@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админка — Наш Круг</title><link rel="stylesheet" href="/static/css/style.css"></head>
+<body>
+<div class="container">
+  <h1>Админка базы данных</h1>
+  <p><a href="/">← В архив</a></p>
+
+  <section class="panel">
+    <h2>Выполнить SQL</h2>
+    <form action="/admin/sql" method="post" class="form-grid">
+      <input type="text" name="query" placeholder="DELETE FROM quotes WHERE id = 1" required>
+      <button type="submit">Выполнить</button>
+    </form>
+    <small>Внимание: DELETE без WHERE удалит всё.</small>
+  </section>
+
+  {% for table in tables %}
+  <section class="panel">
+    <h2>Таблица: {{ table }}</h2>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
+        <thead><tr>
+          {% for col in data[table][0].keys() if data[table] %}
+          <th style="text-align:left;padding:0.4rem;border-bottom:1px solid #444">{{ col }}</th>
+          {% endfor %}
+        </tr></thead>
+        <tbody>
+          {% for row in data[table] %}
+          <tr>{% for value in row %}<td style="padding:0.4rem;border-bottom:1px solid #2a2a2a">{{ value }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+</body>
+</html>

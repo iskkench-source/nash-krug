@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Наш Круг" />
+  <meta name="theme-color" content="#100e0b" />
+  <title>НАШ КРУГ — только для своих</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/krug.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- ВХОД -->
+  <div id="gate" class="gate">
+    <div class="gate-top">
+      <div class="brand">
+        <span class="brand-mark">НК</span>
+        <span class="brand-name">Наш Круг</span>
+      </div>
+      <span class="gate-chip">только для своих</span>
+    </div>
+
+    <div class="gate-card">
+      <div class="scribble">своим — без пароля, но с кодом</div>
+      <h1>Сюда <span class="hl">не пускают</span></h1>
+      <p class="gate-sub">Закрытый архив однокашников. Фотки, которые не для инсты, и фразы, которые помнят все. Код знают только наши.</p>
+
+      <form id="gateForm" class="gate-form">
+        <label for="codeInput">Пароль входа</label>
+        <input id="codeInput" type="password" inputmode="numeric" placeholder="••••" autocomplete="off" />
+        <p id="gateError" class="gate-error" hidden>Неверный пароль. Свои знают цифры.</p>
+        <button type="submit" class="btn-primary">Зайти к своим <span>→</span></button>
+      </form>
+    </div>
+
+    <div class="gate-foot">iPhone HEIC / Android / без чужих глаз</div>
+  </div>
+
+  <!-- ОСНОВНОЕ -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark">НК</span>
+          <div>
+            <div class="brand-name">Наш Круг</div>
+            <div class="status"><i></i> закрытый сервер · <span id="statusCount">0</span> кадров · <span id="roleLabel">свой</span></div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="searchToggle" class="icon-btn" aria-label="Поиск">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          </button>
+          <a id="adminLink" href="/admin" class="icon-btn" hidden title="Админка БД">
+            <svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </a>
+          <button id="addBtn" class="add-btn">+ Фотка</button>
+        </div>
+      </div>
+      <div id="searchWrap" class="search-wrap" hidden>
+        <input id="searchInput" type="search" placeholder="Найти по подписи, тегу, истории…" />
+      </div>
+    </header>
+
+    <main class="content">
+      <section id="tab-feed" class="tab">
+        <div class="intro">
+          <div>
+            <div class="eyebrow">личный архив · <span id="yearLabel">2026</span></div>
+            <h2>Фотки, которые<br /><em>не для инсты</em></h2>
+            <p class="intro-note">Двойной тап — огонь. Свайп — листать. Всё своё, всё здесь.</p>
+          </div>
+          <div class="intro-stamp" aria-hidden="true">своим<br /><b>✓</b></div>
+        </div>
+
+        <div id="pills" class="pills">
+          <button class="pill is-active" data-cat="all">Все кадры</button>
+          <button class="pill" data-cat="bros">Братишки и движ</button>
+          <button class="pill" data-cat="study">Учёба и будни</button>
+          <button class="pill" data-cat="night">Ночной город</button>
+          <button class="pill" data-cat="archive">Архив</button>
+        </div>
+
+        <div id="grid" class="grid"></div>
+        <div id="empty" class="empty" hidden>
+          <div class="empty-mark">∅</div>
+          <p>Здесь пока пусто.<br /><span>Закинь первую фотку, когда будет чем.</span></p>
+          <button class="btn-primary" id="emptyAdd">Добавить кадр</button>
+        </div>
+      </section>
+
+      <section id="tab-quotes" class="tab" hidden>
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">золотой фонд</div>
+            <h2>Доска <em>цитат</em></h2>
+          </div>
+          <span class="quote-icon">« »</span>
+        </div>
+        <form id="quoteForm" class="quote-form">
+          <textarea id="quoteText" rows="2" placeholder="Впиши легендарную фразу из переписки…" required></textarea>
+          <div class="quote-form-row">
+            <input id="quoteAuthor" type="text" placeholder="Кто сказал (напр. Азамат)" required />
+            <button type="submit" class="btn-primary">Добавить</button>
+          </div>
+        </form>
+        <div id="quotesList" class="quotes-list"></div>
+      </section>
+
+      <section id="tab-track" class="tab" hidden>
+        <div class="track-card">
+          <div class="vinyl"><div class="vinyl-label">НК</div></div>
+          <div class="eyebrow">ambient lo-fi · прямо в браузере</div>
+          <h2>Ночной вайб<br /><em>круга</em></h2>
+          <p>Тёплые аккорды без интернета. Включил — и в голове сразу тот самый двор.</p>
+          <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button id="synthBtn" class="btn-primary">▶ Включить вайб</button>
+        </div>
+      </section>
+
+      <section id="tab-invite" class="tab" hidden>
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">своим и только своим</div>
+            <h2>Позвать <em>своих</em></h2>
+          </div>
+        </div>
+        <div class="invite-card">
+          <div class="invite-code-row">
+            <span>Код входа</span><b id="inviteCode">2026</b>
+          </div>
+          <button id="copyInvite" class="btn-primary">Скопировать приглашение</button>
+          <p id="shareText" class="share-text">Наш Круг — закрытый архив. Код: 2026</p>
+        </div>
+        <div class="howto">
+          <div class="howto-item"><b>🍎 iPhone</b><p>Safari → «Поделиться» → «На экран Домой».</p></div>
+          <div class="howto-item"><b>🤖 Android</b><p>Chrome → ⋮ → «Добавить на главный экран».</p></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item is-active" data-tab="feed"><span class="ni">▦</span><small>Лента</small></button>
+      <button class="nav-item" data-tab="quotes"><span class="ni">❝</span><small>Цитаты</small></button>
+      <button class="nav-item" data-tab="track"><span class="ni">♫</span><small>Вайб</small></button>
+      <button class="nav-item" data-tab="invite"><span class="ni">✦</span><small>Своим</small></button>
+    </nav>
+  </div>
+
+  <!-- ЗАГРУЗКА -->
+  <div id="uploadSheet" class="sheet" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head"><h3>Новый кадр</h3><button class="close-btn" id="uploadClose">✕</button></div>
+      <form id="uploadForm">
+        <label class="drop" id="dropArea">
+          <input id="fileInput" type="file" accept="image/*,.heic,.heif" hidden />
+          <img id="preview" alt="" hidden />
+          <div id="dropHint">
+            <span class="drop-icon">📷</span>
+            <b>Выбрать из галереи</b>
+            <small>JPG, PNG, WEBP, iPhone HEIC</small>
+          </div>
+          <div id="converting" hidden>Обрабатываем фото…</div>
+        </label>
+        <input id="upTitle" type="text" placeholder="Название момента" required />
+        <div class="row2">
+          <select id="upCategory">
+            <option value="bros">Братишки и движ</option>
+            <option value="study">Учёба и будни</option>
+            <option value="night">Ночной город</option>
+            <option value="archive">Архив</option>
+          </select>
+          <input id="upTags" type="text" value="#свои #2026" placeholder="Теги через пробел" />
+        </div>
+        <input id="upNote" type="text" placeholder="История за кадром (пару слов)" />
+        <input id="upAuthor" type="text" placeholder="Кто загрузил" value="Свой" />
+        <button type="submit" class="btn-primary">Добавить в круг</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ПОЛНЫЙ ЭКРАН -->
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lb-top">
+      <span id="lbCounter">1 / 1</span>
+      <div class="lb-actions">
+        <a id="lbDownload" href="#" download="nash-krug">⬇ Сохранить</a>
+        <button id="lbClose">✕</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImage" alt="" />
+      <div id="heartBurst">🔥</div>
+      <button class="lb-arrow left" id="lbPrev">‹</button>
+      <button class="lb-arrow right" id="lbNext">›</button>
+    </div>
+    <div class="lb-sheet">
+      <div class="lb-head">
+        <div><h3 id="lbTitle"></h3><p id="lbNote"></p></div>
+        <div style="display:flex;gap:6px">
+          <button id="lbLike" class="like-btn">🔥 <span id="lbLikeCount">0</span></button>
+          <button id="lbDelete" class="like-btn" hidden>✕ удалить кадр</button>
+        </div>
+      </div>
+      <div id="lbComments" class="comments"></div>
+      <form id="lbCommentForm" class="comment-form">
+        <input id="lbCommentInput" type="text" placeholder="Написать коммент…" required />
+        <button type="submit">Отправить</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+  <script src="/static/js/krug.js"></script>
+</body>
+</html>

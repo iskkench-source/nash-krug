@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Вход в админку</title>
+<link rel="stylesheet" href="/static/css/style.css"></head>
+<body>
+<div class="container" style="max-width:400px;margin-top:4rem">
+  <div class="panel">
+    <h2>Админка БД</h2>
+    {% if error %}<p style="color:var(--danger)">{{ error }}</p>{% endif %}
+    <form action="/admin/login" method="post" class="form-grid">
+      <input type="password" name="password" placeholder="Пароль" required>
+      <button type="submit">Войти</button>
+    </form>
+    <p><a href="/">← Назад в архив</a></p>
+  </div>
+</div>
+</body>
+</html>
